@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Exit Ticket – Teacher</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>body{background:#F1E8FF}</style>
+</head>
+<body>
+<div id="demoBar" class="demo" hidden>Demo mode: any email and password signs you in, and everything stays in this browser.</div>
+<header class="nav"><div class="in">
+<a class="logo" href="index.html"><span class="mark" data-pin="#FF5A5A" data-w="30"></span>My Exit Ticket</a>
+<div class="links"><span id="who" style="color:#fff;font-weight:600"></span><button class="btn sm" id="signOut" hidden>Sign out</button></div>
+</div></header>
+
+<main class="wrap">
+<!-- AUTH -->
+<section id="auth" hidden style="display:flex;flex-wrap:wrap;gap:36px;align-items:center;justify-content:center;padding-top:20px">
+<div style="flex:0 1 260px;display:flex;flex-direction:column;align-items:center;gap:10px">
+<div class="bubble pop" id="authHello" style="text-align:center">Welcome back, teacher! Let’s see today’s notes.</div>
+<div class="bob" style="width:200px" data-svg="teacher"></div>
+</div>
+<div class="sticky" style="background:#fff;flex:0 1 440px;transform:rotate(-1deg)">
+<span class="pin" data-pin="#FF5A5A"></span>
+<div style="display:flex;gap:10px" role="group" aria-label="Sign in or create an account">
+<button class="tab" id="tabIn" aria-pressed="true" type="button">Sign in</button>
+<button class="tab" id="tabUp" aria-pressed="false" type="button">Create account</button>
+</div>
+<form id="authForm" style="display:flex;flex-direction:column;gap:14px">
+<div><label class="label" for="email">Email</label><input class="field" id="email" type="email" autocomplete="email" required></div>
+<div><label class="label" for="pw">Password</label><input class="field" id="pw" type="password" autocomplete="current-password" minlength="8" required></div>
+<button class="btn sun" type="submit" id="authBtn">Sign in</button>
+<button class="btn sm" type="button" id="forgot" style="align-self:flex-start;box-shadow:none;border:0;text-decoration:underline;padding:0;min-height:44px">Forgot password?</button>
+<div id="authMsg" role="status" style="font-weight:600"></div>
+</form>
+<form id="newPwForm" hidden style="display:flex;flex-direction:column;gap:14px">
+<div><label class="label" for="newPw">Choose a new password</label><input class="field" id="newPw" type="password" autocomplete="new-password" minlength="8" required></div>
+<button class="btn sun" type="submit">Save new password</button>
+<div id="newPwMsg" role="status" style="font-weight:600"></div>
+</form>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dash" hidden style="display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<div class="bob" style="width:104px;flex:none" data-svg="teacher"></div>
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:8px">
+<h1 class="outline" style="font-size:clamp(34px,5vw,54px);color:#FFE45C">Our Sticky Note Wall</h1>
+<form id="newForm" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<label for="newTitle" style="font-size:18px;font-weight:600">New exit ticket:</label>
+<input id="newTitle" class="field" maxlength="80" placeholder="Today’s lesson, e.g. How plants grow" style="flex:1 1 260px;width:auto" required>
+<button class="btn sm mint" type="submit">✨ Create</button>
+</form>
+</div>
+</div>
+
+<div id="current" class="sticky" style="background:#FFE873;transform:rotate(-.6deg)" hidden>
+<span class="pin" data-pin="#FF5A5A"></span>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:4px;flex:1 1 260px">
+<div style="font-size:16px;font-weight:600" id="curDate"></div>
+<h2 style="font-size:30px;overflow-wrap:anywhere" id="curTitle"></h2>
+<div class="chip" id="curState" style="width:fit-content;font-size:16px"></div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<div style="font-size:16px;font-weight:600">Class code</div>
+<div id="curCode" style="font-size:44px;font-weight:700;letter-spacing:6px;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:2px 16px"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;flex:1 1 260px">
+<div class="hand" id="curLink" style="font-size:18px;background:rgba(255,255,255,.7);border:2px dashed var(--ink);border-radius:12px;padding:6px 10px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button class="btn sm" id="copyLink">📋 Copy link</button>
+<a class="btn sm blue" id="openStudent" target="_blank" rel="noopener">👀 Student view</a>
+<button class="btn sm" id="toggleOpen"></button>
+<button class="btn sm" id="delTicket">🗑️ Delete</button>
+</div>
+</div>
+</div>
+</div>
+
+<nav aria-label="Dashboard" style="display:flex;flex-wrap:wrap;gap:12px" id="tabs">
+<button class="tab" data-tab="students">🧑‍🎓 Students</button>
+<button class="tab" data-tab="wall" aria-pressed="true">📌 Sticky Note Wall</button>
+<button class="tab" data-tab="overview">📊 Class Overview</button>
+<button class="tab" data-tab="feelings">💭 Feelings</button>
+<button class="tab" id="dlBtn" style="background:#FFE873">📥 Download Responses</button>
+<button class="tab" data-tab="previous">🗂️ Previous Exit Tickets</button>
+<button class="tab" id="refresh" aria-label="Refresh notes">🔄</button>
+</nav>
+<div class="bubble" id="status" role="status" hidden></div>
+<div id="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px"></div>
+<div id="body"></div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/art.js"></script>
+<script src="assets/data.js"></script>
+<script>
+{
+  const { el, SVG, FEELS, LEVELS, faceSVG, pinSVG, INK, NOTE_BG, PINS, ROTS } = ET;
+  const D = ETData, $ = (id) => document.getElementById(id);
+  ET.decorate();
+  if (D.mode === 'demo') $('demoBar').hidden = false;
+
+  // ---------- auth ----------
+  let signUpMode = new URLSearchParams(location.search).get('new') === '1';
+  function setMode(up) {
+    signUpMode = up;
+    $('tabIn').setAttribute('aria-pressed', up ? 'false' : 'true'); $('tabUp').setAttribute('aria-pressed', up ? 'true' : 'false');
+    $('authBtn').textContent = up ? 'Create my account' : 'Sign in';
+    $('pw').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
+    $('forgot').hidden = up; $('authMsg').textContent = '';
+    $('authHello').textContent = up ? 'Hello, new teacher! Make an account to start your first exit ticket.' : 'Welcome back, teacher! Let’s see today’s notes.';
+  }
+  $('tabIn').onclick = () => setMode(false); $('tabUp').onclick = () => setMode(true); setMode(signUpMode);
+  $('authForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = $('email').value.trim(), pw = $('pw').value, b = $('authBtn');
+    if (pw.length < 8) { $('authMsg').textContent = 'Passwords need at least 8 characters.'; return; }
+    b.disabled = true; $('authMsg').textContent = signUpMode ? 'Creating your account…' : 'Signing in…';
+    try {
+      if (signUpMode) { const r = await D.signUp(email, pw); $('authMsg').textContent = r.needsConfirm ? 'Check your email and click the link to confirm, then sign in here.' : ''; if (r.needsConfirm) setTimeout(() => setMode(false), 0); }
+      else await D.signIn(email, pw);
+    } catch (err) {
+      const m = (err && err.message) || '';
+      $('authMsg').textContent = /Invalid login/i.test(m) ? 'That email or password doesn’t match. Try again.' : /not confirmed/i.test(m) ? 'Please confirm your email first. Check your inbox.' : /already registered/i.test(m) ? 'That email already has an account. Sign in instead.' : (m || 'Something went wrong. Try again.');
+    }
+    b.disabled = false;
+  });
+  $('forgot').onclick = async () => {
+    const email = $('email').value.trim();
+    if (!email) { $('authMsg').textContent = 'Type your email above first.'; $('email').focus(); return; }
+    try { await D.resetPassword(email); $('authMsg').textContent = 'If that email has an account, a reset link is on its way.'; } catch (e) { $('authMsg').textContent = 'Couldn’t send the email. Try again later.'; }
+  };
+  $('newPwForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try { await D.updatePassword($('newPw').value); $('newPwMsg').textContent = 'Saved! Opening your wall…'; setTimeout(() => { $('newPwForm').hidden = true; $('authForm').hidden = false; route(); }, 800); }
+    catch (err) { $('newPwMsg').textContent = (err && err.message) || 'Couldn’t save. Try again.'; }
+  });
+  $('signOut').onclick = () => D.signOut();
+  let session = null, recovering = false;
+  D.onAuth((ev, s) => {
+    session = s;
+    if (ev === 'PASSWORD_RECOVERY') { recovering = true; $('dash').hidden = true; $('auth').hidden = false; $('authForm').hidden = true; $('newPwForm').hidden = false; return; }
+    if (!recovering) route();
+  });
+
+  // ---------- dashboard state ----------
+  let tickets = [], cur = null, notes = [], tab = 'wall', viewing = null, pollT = 0, loaded = false;
+  async function route() {
+    if (!session) session = await D.session();
+    const inn = !!session;
+    $('auth').hidden = inn; $('dash').hidden = !inn; $('signOut').hidden = !inn;
+    $('who').textContent = inn && session.user ? session.user.email : '';
+    clearInterval(pollT);
+    if (inn) { await loadTickets(); pollT = setInterval(() => { if (!document.hidden) loadNotes(true); }, 15000); }
+  }
+  async function loadTickets(selectId) {
+    try { tickets = await D.listTickets(); } catch (e) { status('Couldn’t load your exit tickets. Check the internet and press 🔄.'); return; }
+    cur = tickets.find((t) => t.id === (selectId || (cur && cur.id))) || tickets[0] || null;
+    await loadNotes();
+  }
+  async function loadNotes(quiet) {
+    if (!cur) { notes = []; loaded = true; render(); return; }
+    try { notes = (await D.listResponses(cur.id)).map(clean); loaded = true; }
+    catch (e) { if (!quiet) status('Couldn’t load the notes. Press 🔄 to try again.'); }
+    render();
+  }
+  function clean(r) { return { id: r.id, name: String(r.student_name || 'Someone'), learn: String(r.learned || ''), level: LEVELS[r.level] ? r.level : 'help', feel: FEELS[r.feeling] ? r.feeling : 'okay', extra: String(r.extra || ''), at: new Date(r.created_at).getTime() || 0 }; }
+  const needsHelp = (n) => n.level !== 'can' || n.feel === 'help' || n.feel === 'unsure';
+  let statusT = 0;
+  function status(t) { const s = $('status'); s.hidden = !t; s.textContent = t || ''; clearTimeout(statusT); if (t) statusT = setTimeout(() => s.hidden = true, 6000); }
+
+  $('newForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); const title = $('newTitle').value.trim().slice(0, 80); if (!title) return;
+    try { const t = await D.createTicket(title); $('newTitle').value = ''; tab = 'wall'; await loadTickets(t.id); status('Your new exit ticket is ready! Share the class code ' + t.code + '.'); }
+    catch (err) { status('Couldn’t create the exit ticket. Try again.'); }
+  });
+  document.querySelectorAll('#tabs [data-tab]').forEach((b) => b.onclick = () => { tab = b.dataset.tab; render(); });
+  $('refresh').onclick = () => loadTickets();
+  const link = () => location.origin + location.pathname.replace(/teacher\.html$/, '') + 'ticket.html?code=' + cur.code;
+  $('copyLink').onclick = async () => { try { await navigator.clipboard.writeText(link()); status('Link copied! Paste it for your class.'); } catch (e) { status('Couldn’t copy. Select the link and copy it.'); } };
+  $('toggleOpen').onclick = async () => { try { await D.setOpen(cur.id, !cur.is_open); cur.is_open = !cur.is_open; render(); } catch (e) { status('Couldn’t change it. Try again.'); } };
+  let delArm = 0;
+  $('delTicket').onclick = async () => {
+    const b = $('delTicket');
+    if (Date.now() - delArm > 4000) { delArm = Date.now(); b.textContent = 'Delete ticket and all notes?'; setTimeout(() => b.textContent = '🗑️ Delete', 4000); return; }
+    delArm = 0; try { await D.deleteTicket(cur.id); cur = null; await loadTickets(); status('Exit ticket deleted.'); } catch (e) { status('Couldn’t delete it. Try again.'); }
+  };
+  $('dlBtn').onclick = () => {
+    if (!cur || !notes.length) { status('There are no notes to download yet.'); return; }
+    const q = (v) => { let s = String(v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const csv = '﻿' + ['Name,What I learned,How well I learned,How I feel,Anything else,Time'].concat(notes.map((n) => [n.name, n.learn, LEVELS[n.level].label, FEELS[n.feel].label, n.extra, new Date(n.at).toLocaleString()].map(q).join(','))).join('\r\n');
+    const a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'exit-ticket-' + (cur.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || cur.code) + '.csv' });
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  };
+
+  // ---------- rendering ----------
+  function noteCard(n, i) {
+    const kids = [el('span', { 'aria-hidden': 'true', style: 'position:absolute;top:-24px;left:50%;margin-left:-17px', html: pinSVG(PINS[(i + 2) % 6], 34) }),
+      el('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:30px' }, [el('div', { style: 'font-size:24px;font-weight:700;overflow-wrap:anywhere', text: n.name }), el('div', { style: 'width:46px;flex:none', role: 'img', 'aria-label': FEELS[n.feel].label, html: faceSVG(n.feel) })]),
+      el('div', { class: 'hand', style: 'flex:1', text: '“' + n.learn + '”' })];
+    if (n.extra) kids.push(el('div', { class: 'hand', style: 'font-size:19px;background:rgba(255,255,255,.7);border:2px solid ' + INK + ';border-radius:14px;padding:4px 10px', text: '💬 ' + n.extra }));
+    kids.push(el('div', { style: 'display:flex;flex-wrap:wrap;gap:6px;font-size:16px;font-weight:600' }, [el('span', { class: 'chip', style: 'border-width:2px;padding:2px 10px', text: LEVELS[n.level].emoji + ' ' + LEVELS[n.level].short }), el('span', { class: 'chip', style: 'border-width:2px;padding:2px 10px', text: FEELS[n.feel].label })]));
+    let arm = 0;
+    const rb = el('button', { style: 'position:absolute;top:6px;right:6px;font-size:14px;font-weight:600;background:#fff;border:2px solid ' + INK + ';border-radius:999px;padding:2px 9px;cursor:pointer;min-height:30px', text: '✕', 'aria-label': 'Remove ' + n.name + '’s note' });
+    rb.onclick = async () => { if (Date.now() - arm > 3000) { arm = Date.now(); rb.textContent = 'Remove?'; setTimeout(() => { if (rb.isConnected) rb.textContent = '✕'; }, 3000); return; } rb.disabled = true; try { await D.deleteResponse(n.id); notes = notes.filter((x) => x.id !== n.id); render(); } catch (e) { status('That note couldn’t be removed. Try again.'); rb.disabled = false; } };
+    kids.push(rb);
+    return el('div', { class: 'pop', style: 'animation-delay:' + Math.min(i * 0.05, 0.6) + 's' }, [el('div', { class: 'wnote', style: 'background:' + NOTE_BG[i % 6] + ';transform:rotate(' + ROTS[i % 7] + 'deg)' }, kids)]);
+  }
+  function empty(text) { return el('div', { class: 'cork', style: 'padding:40px;display:flex;flex-direction:column;align-items:center;gap:12px' }, [el('div', { style: 'width:120px', 'aria-hidden': 'true', html: SVG.happyBear }), el('div', { class: 'bubble', style: 'text-align:center;max-width:560px', text: text })]); }
+
+  function render() {
+    // current ticket card
+    $('current').hidden = !cur;
+    if (cur) {
+      $('curTitle').textContent = cur.title; $('curCode').textContent = cur.code;
+      $('curDate').textContent = new Date(cur.created_at).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+      $('curState').textContent = cur.is_open ? '🟢 Open: students can pin notes' : '🔒 Closed: no new notes';
+      $('toggleOpen').textContent = cur.is_open ? '🔒 Close ticket' : '🔓 Reopen ticket';
+      $('curLink').textContent = link(); $('openStudent').href = link();
+    }
+    document.querySelectorAll('#tabs [data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === tab ? 'true' : 'false'));
+    const list = notes, students = new Set(list.map((n) => n.name.trim().toLowerCase())).size;
+    const cards = [['🧑‍🎓', students, 'Total Students', '#B5DEFF'], ['📌', list.length, 'Notes Received', '#FFE873'], ['🌟', list.filter((n) => n.level === 'can').length, 'Feeling Confident', '#B8F2A6'], ['🤝', list.filter(needsHelp).length, 'Needing Help', '#FFC2DC']];
+    const c = $('cards'); c.textContent = '';
+    if (cur && tab !== 'previous') cards.forEach((k) => c.appendChild(el('div', { class: 'card', style: 'background:' + k[3] }, [el('div', { class: 'ic', 'aria-hidden': 'true', text: k[0] }), el('div', null, [el('div', { class: 'num', text: String(k[1]) }), el('div', { style: 'font-size:18px;font-weight:600', text: k[2] })])])));
+    const body = $('body'); body.textContent = '';
+    if (!cur && tab !== 'previous') { body.appendChild(empty(loaded ? 'Make your first exit ticket! Type today’s lesson above and press Create.' : 'Loading your wall…')); return; }
+
+    if (tab === 'wall') {
+      if (!list.length) body.appendChild(empty('No notes yet! Share class code ' + cur.code + ' with your students. New notes appear here every 15 seconds.'));
+      else body.appendChild(el('section', { class: 'cork', 'aria-label': 'Sticky note wall', style: 'padding:44px 28px 32px' }, [el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:44px 26px' }, list.map(noteCard))]));
+    } else if (tab === 'students') {
+      const g = el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px' });
+      if (!list.length) g.appendChild(el('div', { class: 'bubble', text: 'No one has pinned a note yet.' }));
+      list.forEach((n) => g.appendChild(el('div', { class: 'card', style: 'padding:14px' }, [el('div', { style: 'width:54px;flex:none', 'aria-hidden': 'true', html: faceSVG(n.feel) }), el('div', null, [el('div', { style: 'font-size:21px;font-weight:700;overflow-wrap:anywhere', text: n.name }), el('div', { style: 'font-size:16px;font-weight:600', text: '📌 ' + new Date(n.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' · ' + LEVELS[n.level].emoji + ' ' + LEVELS[n.level].short })])])));
+      body.appendChild(g);
+    } else if (tab === 'overview') {
+      const keys = Object.keys(LEVELS), counts = keys.map((k) => list.filter((n) => n.level === k).length), max = Math.max(1, ...counts);
+      const bars = el('div', { style: 'display:flex;align-items:flex-end;justify-content:space-around;gap:20px;height:300px;border-bottom:5px solid ' + INK + ';padding:0 10px' });
+      const labels = el('div', { style: 'display:flex;justify-content:space-around;gap:20px;padding:12px 10px 0' });
+      keys.forEach((k, i) => { const L = LEVELS[k];
+        bars.appendChild(el('div', { style: 'flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px' }, [el('div', { style: 'font-size:34px;font-weight:700', text: String(counts[i]) }), el('div', { class: 'grow', style: 'width:100%;height:' + Math.max(6, Math.round(counts[i] / max * 210)) + 'px;background:' + L.color + ';background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 10px,transparent 10px 20px);border:4px solid ' + INK + ';border-bottom:none;border-radius:26px 26px 0 0;animation-delay:' + (i * 0.15) + 's' })]));
+        labels.appendChild(el('div', { style: 'flex:1;max-width:150px;text-align:center;font-size:18px;font-weight:600', text: L.emoji + ' ' + L.short })); });
+      const help = list.filter(needsHelp);
+      body.appendChild(el('div', { style: 'display:flex;flex-wrap:wrap;gap:26px' }, [
+        el('section', { class: 'panel', style: 'flex:2 1 520px' }, [el('h2', { style: 'font-size:28px;margin-bottom:6px', text: '📊 How well did we learn?' }), el('div', { style: 'font-size:18px;margin-bottom:18px', text: 'Each bar shows how many notes picked that answer.' }), bars, labels]),
+        el('section', { class: 'sticky', style: 'flex:1 1 300px;background:#FFC2DC;transform:rotate(1.5deg)' }, [el('span', { class: 'pin', 'aria-hidden': 'true', html: pinSVG('#FF5A5A') }), el('h2', { style: 'font-size:26px', text: '🤝 Check in with…' })].concat(help.length ? help.map((n) => el('div', { style: 'background:#fff;border:3px solid ' + INK + ';border-radius:16px;padding:8px 12px' }, [el('div', { style: 'font-size:20px;font-weight:700;overflow-wrap:anywhere', text: n.name }), el('div', { style: 'font-size:16px', text: LEVELS[n.level].short + ' · feels ' + FEELS[n.feel].label.toLowerCase() })])) : [el('div', { style: 'font-size:20px;font-weight:600', text: list.length ? 'Everyone feels great! 🌟' : 'No notes yet.' })]))]));
+    } else if (tab === 'feelings') {
+      const g = el('section', { 'aria-label': 'Feelings', style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px' });
+      Object.keys(FEELS).forEach((k, i) => { const f = FEELS[k], who = list.filter((n) => n.feel === k), pct = list.length ? Math.round(who.length / list.length * 100) : 0;
+        g.appendChild(el('div', { class: 'pop', style: 'background:' + f.bg + ';border:4px solid ' + INK + ';border-radius:30px;padding:22px;box-shadow:0 8px 0 rgba(58,46,92,.2);display:flex;flex-direction:column;align-items:center;gap:10px;animation-delay:' + (i * 0.1) + 's' }, [
+          el('div', { class: 'bob', 'aria-hidden': 'true', style: 'width:' + Math.min(140, 80 + who.length * 6) + 'px', html: faceSVG(k) }), el('div', { style: 'font-size:26px;font-weight:700', text: f.label }), el('div', { style: 'font-size:46px;font-weight:700;line-height:1', text: String(who.length) }),
+          el('div', { style: 'width:100%;height:22px;background:#fff;border:3px solid ' + INK + ';border-radius:999px;overflow:hidden' }, [el('div', { style: 'height:100%;width:' + pct + '%;background:' + f.color })]),
+          el('div', { class: 'hand', style: 'font-size:20px;text-align:center', text: who.map((n) => n.name).join(', ') || 'No one yet' })])); });
+      body.appendChild(g);
+    } else if (tab === 'previous') {
+      const g = el('section', { 'aria-label': 'Previous exit tickets', style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px' });
+      if (!tickets.length) g.appendChild(el('div', { class: 'bubble', text: 'Your exit tickets will be kept here.' }));
+      tickets.forEach((t, i) => { const bg = NOTE_BG[(i + 1) % 6], isCur = cur && t.id === cur.id;
+        g.appendChild(el('button', { style: 'position:relative;padding:22px 0 0;background:none;border:0;text-align:left;cursor:pointer', 'aria-current': isCur ? 'true' : null, onclick: async () => { cur = t; tab = 'wall'; loaded = false; render(); await loadNotes(); } }, [
+          el('span', { 'aria-hidden': 'true', style: 'position:absolute;top:0;left:18px;width:110px;height:30px;background:' + bg + ';border:4px solid ' + INK + ';border-bottom:none;border-radius:14px 14px 0 0' }),
+          el('span', { style: 'position:relative;display:flex;flex-direction:column;gap:6px;background:' + bg + ';border:4px solid ' + INK + ';border-radius:0 22px 22px 22px;padding:18px;box-shadow:' + (isCur ? '0 0 0 5px #7C5CFF,' : '') + '0 7px 0 rgba(58,46,92,.2)' }, [
+            el('span', { style: 'font-size:16px;font-weight:600', text: new Date(t.created_at).toLocaleDateString() + (t.is_open ? ' · 🟢 open' : ' · 🔒 closed') }),
+            el('span', { style: 'font-size:24px;font-weight:700;overflow-wrap:anywhere', text: t.title }),
+            el('span', { style: 'font-size:17px;font-weight:600;letter-spacing:2px', text: 'Code ' + t.code })])])); });
+      body.appendChild(g);
+    }
+  }
+  route();
+}
+</script>
+</body>
+</html>

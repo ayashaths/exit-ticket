@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Exit Ticket – playful exit tickets for KG to Grade 6</title>
+<meta name="description" content="End every lesson with a sticky note. Students reflect on colourful cartoon sticky notes, and teachers see the whole class on one bulletin board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<header class="nav">
+<div class="in">
+<a class="logo" href="index.html"><span class="mark" data-pin="#FF5A5A" data-w="30"></span>My Exit Ticket</a>
+<nav class="links" aria-label="Main">
+<a class="l" href="#how">How it works</a>
+<a class="l" href="#notes">The notes</a>
+<a class="l" href="#wall">Teacher wall</a>
+<a class="btn sm sun" href="teacher.html">Teacher sign in</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="sec" style="padding-top:clamp(28px,4vw,56px)">
+<div class="in" style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:22px">
+<h1 aria-label="My exit ticket!" style="font-size:clamp(46px,7vw,88px);font-weight:700;letter-spacing:2px"><span aria-hidden="true"><span class="ltr" style="color:#FF6F91">M</span><span class="ltr" style="color:#FFB23E;animation-delay:.1s">Y</span> <span class="ltr" style="color:#FFE45C;animation-delay:.2s">E</span><span class="ltr" style="color:#7BE08A;animation-delay:.3s">X</span><span class="ltr" style="color:#5CC8FF;animation-delay:.4s">I</span><span class="ltr" style="color:#A98BFF;animation-delay:.5s">T</span><br><span class="ltr" style="color:#FF6F91;animation-delay:.6s">T</span><span class="ltr" style="color:#FFB23E;animation-delay:.7s">I</span><span class="ltr" style="color:#FFE45C;animation-delay:.8s">C</span><span class="ltr" style="color:#7BE08A;animation-delay:.9s">K</span><span class="ltr" style="color:#5CC8FF;animation-delay:1s">E</span><span class="ltr" style="color:#A98BFF;animation-delay:1.1s">T</span><span class="ltr" style="color:#FF6F91;animation-delay:1.2s">!</span></span></h1>
+<p class="lead" style="margin:0;font-size:21px;font-weight:500">End every lesson with a sticky note. Children aged 4–12 reflect on colourful cartoon notes, and you see the whole class pinned to one bulletin board.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px">
+<a class="btn sun" href="teacher.html?new=1" style="font-size:22px">Start as a teacher</a>
+<a class="btn" href="#how" style="font-size:22px">See how it works</a>
+</div>
+<form id="codeForm" class="sticky" style="background:#FFD0A1;transform:rotate(-1.5deg);max-width:460px;padding:26px 20px 20px">
+<span class="pin" data-pin="#5CC8FF"></span>
+<label for="codeIn" style="font-size:22px;font-weight:700">I’m a student! My class code is…</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<input id="codeIn" class="field" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123" style="flex:1 1 150px;font-family:'Patrick Hand',cursive;font-size:28px;letter-spacing:4px;text-transform:uppercase">
+<button class="btn pink" type="submit">Let’s go!</button>
+</div>
+<div id="codeMsg" role="status" style="font-weight:600"></div>
+</form>
+</div>
+
+<div style="flex:1 1 440px;position:relative;padding-top:20px">
+<div class="cork" style="padding:34px 24px 24px;display:flex;flex-direction:column;gap:20px">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px">
+<div style="position:relative;background:#FFE873;border:4px solid #3A2E5C;border-radius:8px 8px 22px 8px;padding:24px 14px 14px;transform:rotate(-4deg);box-shadow:0 8px 0 rgba(58,46,92,.2)"><span style="position:absolute;top:-22px;left:50%;margin-left:-16px" data-pin="#FF5A5A" data-w="32"></span><div style="font-weight:700;font-size:16px">I learned…</div><div class="hand">Roots drink water from the soil!</div></div>
+<div style="position:relative;background:#B8F2A6;border:4px solid #3A2E5C;border-radius:8px 8px 22px 8px;padding:24px 14px 14px;transform:rotate(3deg);box-shadow:0 8px 0 rgba(58,46,92,.2)"><span style="position:absolute;top:-22px;left:50%;margin-left:-16px" data-pin="#5CC8FF" data-w="32"></span><div style="font-weight:700;font-size:16px">How well?</div><div class="hand">🟢 I can do it!</div></div>
+<div style="position:relative;background:#FFC2DC;border:4px solid #3A2E5C;border-radius:8px 8px 22px 8px;padding:24px 14px 14px;transform:rotate(2deg);box-shadow:0 8px 0 rgba(58,46,92,.2);display:flex;align-items:center;gap:10px"><span style="position:absolute;top:-22px;left:50%;margin-left:-16px" data-pin="#7BE08A" data-w="32"></span><span style="width:52px;flex:none" data-face="happy"></span><div class="hand">I feel happy</div></div>
+<div style="position:relative;background:#B5DEFF;border:4px solid #3A2E5C;border-radius:8px 8px 22px 8px;padding:24px 14px 14px;transform:rotate(-3deg);box-shadow:0 8px 0 rgba(58,46,92,.2)"><span style="position:absolute;top:-22px;left:50%;margin-left:-16px" data-pin="#FFB23E" data-w="32"></span><div style="font-weight:700;font-size:16px">Anything else?</div><div class="hand">Can we plant beans?</div></div>
+</div>
+<div style="display:flex;justify-content:space-around;align-items:flex-end;gap:8px">
+<div class="bob" style="width:64px" data-face="happy"></div>
+<div class="bob" style="width:64px;animation-delay:.4s" data-face="okay"></div>
+<div class="bob" style="width:120px;animation-delay:.2s" data-svg="teacher"></div>
+<div class="bob" style="width:64px;animation-delay:.8s" data-face="unsure"></div>
+<div class="bob" style="width:64px;animation-delay:1.2s" data-face="help"></div>
+</div>
+</div>
+<div style="font-size:14px;font-weight:500;text-align:center;margin-top:10px">Example notes</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="how" style="background:#FFF7D6;border-top:5px solid var(--ink);border-bottom:5px solid var(--ink)">
+<div class="in">
+<h2>How it works</h2>
+<p class="lead" style="margin:0 0 40px">Three steps at the end of any lesson. Students never need an account or a password.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px 30px">
+<div class="sticky" style="background:#FFE873;transform:rotate(-2deg)"><span class="pin" data-pin="#FF5A5A"></span><div style="font-size:44px;font-weight:700;line-height:1">1</div><h3 style="font-size:26px">Make a ticket</h3><p style="margin:0">Sign in, type today’s lesson and get a six-letter class code and a link.</p></div>
+<div class="sticky" style="background:#B5DEFF;transform:rotate(1.5deg)"><span class="pin" data-pin="#FFB23E"></span><div style="font-size:44px;font-weight:700;line-height:1">2</div><h3 style="font-size:26px">Share the code</h3><p style="margin:0">Write the code on the board, send the link, or pass round one class tablet.</p></div>
+<div class="sticky" style="background:#B8F2A6;transform:rotate(-1deg)"><span class="pin" data-pin="#A98BFF"></span><div style="font-size:44px;font-weight:700;line-height:1">3</div><h3 style="font-size:26px">Watch notes pin</h3><p style="margin:0">Each child fills four sticky notes and presses Pin. Their note lands on your wall.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="notes">
+<div class="in">
+<h2>Four friendly questions</h2>
+<p class="lead" style="margin:0 0 40px">Big buttons, cute characters and room to write, so even the youngest learners can answer.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px 26px">
+<div class="sticky" style="background:#FFE873;transform:rotate(-2deg)"><span class="pin" data-pin="#FF5A5A"></span><div style="position:absolute;top:-26px;right:12px;width:44px" data-svg="pencil"></div><h3 style="font-size:24px;padding-right:44px">What did I learn?</h3><p style="margin:0">A lined writing space with a pencil friend who wiggles while they write.</p></div>
+<div class="sticky" style="background:#B8F2A6;transform:rotate(1.5deg)"><span class="pin" data-pin="#5CC8FF"></span><div style="position:absolute;top:-28px;right:10px;width:50px" data-svg="bulb"></div><h3 style="font-size:24px;padding-right:50px">How well did I learn?</h3><p style="margin:0">🟢 I can do it! · 🟡 I need a little help. · 🔴 I need more practice.</p></div>
+<div class="sticky" style="background:#FFC2DC;transform:rotate(1deg)"><span class="pin" data-pin="#7BE08A"></span><h3 style="font-size:24px">How do I feel?</h3><div style="display:flex;gap:8px"><span style="width:48px" data-face="happy"></span><span style="width:48px" data-face="okay"></span><span style="width:48px" data-face="unsure"></span><span style="width:48px" data-face="help"></span></div><p style="margin:0">Happy, Okay, Unsure or Need help.</p></div>
+<div class="sticky" style="background:#B5DEFF;transform:rotate(-1.5deg)"><span class="pin" data-pin="#FFB23E"></span><div style="position:absolute;top:-26px;right:8px;width:62px" data-svg="speech"></div><h3 style="font-size:24px;padding-right:62px">Anything else?</h3><p style="margin:0">An optional space for questions, worries or ideas.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="wall" style="background:#F1E8FF;border-top:5px solid var(--ink)">
+<div class="in" style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:16px">
+<h2>Your class on one wall</h2>
+<p class="lead" style="margin:0">Notes appear on a cork bulletin board as they arrive. See who is confident and who needs a check-in, before the next lesson.</p>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:19px;font-weight:600">
+<li>📌 Sticky note wall with every child’s name</li>
+<li>📊 Class overview of understanding</li>
+<li>💭 Feelings, with who chose each one</li>
+<li>🤝 A “check in with…” list</li>
+<li>📥 Download responses as a spreadsheet file</li>
+<li>🗂️ Every previous exit ticket, kept for you</li>
+</ul>
+</div>
+<div style="flex:1 1 420px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px">
+<div class="card" style="background:#B5DEFF"><div class="ic" aria-hidden="true">🧑‍🎓</div><div style="font-size:20px;font-weight:700">Total Students</div></div>
+<div class="card" style="background:#FFE873"><div class="ic" aria-hidden="true">📌</div><div style="font-size:20px;font-weight:700">Notes Received</div></div>
+<div class="card" style="background:#B8F2A6"><div class="ic" aria-hidden="true">🌟</div><div style="font-size:20px;font-weight:700">Feeling Confident</div></div>
+<div class="card" style="background:#FFC2DC"><div class="ic" aria-hidden="true">🤝</div><div style="font-size:20px;font-weight:700">Needing Help</div></div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="background:#FFCE3D;border-top:5px solid var(--ink)">
+<div class="in" style="display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:20px;flex:1 1 420px">
+<div class="bob" style="width:110px;flex:none" data-svg="cheerBear"></div>
+<div><h2 style="margin-bottom:6px">Ready for your first sticky note?</h2><p style="margin:0;font-size:19px">Students’ notes are private: only the teacher who made the ticket can see them.</p></div>
+</div>
+<a class="btn big pink" href="teacher.html?new=1">Start as a teacher</a>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
+<div style="font-weight:700;font-size:20px">📌 My Exit Ticket</div>
+<div style="display:flex;gap:18px;flex-wrap:wrap"><a href="#how">How it works</a><a href="teacher.html">Teacher sign in</a><a href="ticket.html">Student entry</a></div>
+</div>
+</footer>
+
+<script src="assets/art.js"></script>
+<script>
+{
+  ET.decorate(); ET.sky(document.getElementById('sky'));
+  const f = document.getElementById('codeForm'), inp = document.getElementById('codeIn'), msg = document.getElementById('codeMsg');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const c = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length !== 6) { msg.textContent = 'Class codes have 6 letters or numbers.'; inp.focus(); return; }
+    location.href = 'ticket.html?code=' + encodeURIComponent(c);
+  });
+}
+</script>
+</body>
+</html>
